@@ -222,6 +222,33 @@ describe('Gregorian/getAdjacentFixedPeriods', () => {
     })
 
     describe('period type: MONTHLY', () => {
+        it('excludes December when requesting the next 13 months', () => {
+            const periods = getAdjacentFixedPeriods({
+                steps: 13,
+                calendar: 'gregory',
+                period: createFixedPeriodFromPeriodId({
+                    periodId: '202312',
+                    calendar: 'gregory',
+                }),
+            })
+
+            expect(periods.map(({ id }) => id)).toEqual([
+                '202401',
+                '202402',
+                '202403',
+                '202404',
+                '202405',
+                '202406',
+                '202407',
+                '202408',
+                '202409',
+                '202410',
+                '202411',
+                '202412',
+                '202501',
+            ])
+        })
+
         it('should return some periods of the current and the next year', () => {
             const actual = getAdjacentFixedPeriods({
                 steps: 24,

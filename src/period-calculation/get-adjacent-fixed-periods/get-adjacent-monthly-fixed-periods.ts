@@ -49,9 +49,12 @@ const getFollowingMonthlyFixedPeriods: GetAdjacentMonthlyFixedPeriods = ({
                   )
                 : 0
 
-        const nextCount = steps - followingPeriods.length
-        const nextPeriods = periodsForYear.slice(index, index + nextCount)
-        followingPeriods.push(...nextPeriods)
+        if (index !== -1) {
+            const nextCount = steps - followingPeriods.length
+            followingPeriods.push(
+                ...periodsForYear.slice(index, index + nextCount)
+            )
+        }
         curYear++
     }
 
